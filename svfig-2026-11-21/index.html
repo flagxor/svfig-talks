@@ -34,7 +34,7 @@ pre {
     <div class="reveal">
 
       <div class="slides">
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h2>Stack Algebra</h2>
           <h4>November 21, 2026 <small>Forth Day!</small></h4>
           <small><a href="http://flagxor.com">Brad Nelson</a> /
@@ -42,7 +42,7 @@ pre {
           </p>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h3>Motivation</h3>
           <ul>
             <li>Inspired by Back and Forth - Hans Bezemer <small>(thanks Martin Andronikos!)</small></li>
@@ -53,7 +53,7 @@ pre {
           </ul>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h3>How to Build an Algebra</h3>
           <ul>
             <li>Find a set of "atomic" objects</li>
@@ -63,7 +63,7 @@ pre {
           </ul>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h3>Which stack words are "atomic"?</h3>
           <pre>
 <b>I propose:</b> DUP SWAP DROP &gt;R R&gt;
@@ -84,7 +84,7 @@ DUP DROP &harr; OVER DROP &harr; &gt;R R&gt; &harr; NOP
           </pre>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h3>Notation for repetition</h3>
           <pre>
 <sub>n</sub>DROP &harr; DROP<sup>n</sup>
@@ -93,7 +93,7 @@ DUP DROP &harr; OVER DROP &harr; &gt;R R&gt; &harr; NOP
           </pre>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h3>PICK and ROLL</h3>
           <pre>
 0 PICK &harr; DUP
@@ -107,7 +107,7 @@ n ROLL &harr; &gt;R<sup>n</sup> ( R&gt; SWAP )<sup>n</sup>
           </pre>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h3>Doubling Operations</h3>
           <pre>
 2DUP &harr; OVER OVER
@@ -124,7 +124,7 @@ n ROLL &harr; &gt;R<sup>n</sup> ( R&gt; SWAP )<sup>n</sup>
           </pre>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h3>n-Operations</h3>
           <pre>
 <sub>n</sub>DUP &harr; ( n-1 PICK )<sup>n</sup>
@@ -135,7 +135,7 @@ n ROLL &harr; &gt;R<sup>n</sup> ( R&gt; SWAP )<sup>n</sup>
           </pre>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h3>Build up by 2x</h3>
           <pre>
  2DUP &harr; OVER  OVER
@@ -149,7 +149,7 @@ n ROLL &harr; &gt;R<sup>n</sup> ( R&gt; SWAP )<sup>n</sup>
           </pre>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h3>2SWAP Equivalence?</h3>
           <pre>
 <sub>n</sub>SWAP &harr; ( 2n-1 ROLL )<sup>n</sup>
@@ -167,7 +167,7 @@ n ROLL &harr; &gt;R<sup>n</sup> ( R&gt; SWAP )<sup>n</sup>
           </pre>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h3>What if we alway empty the rstack?</h3>
           <pre>
 &gt;R &gt;R SWAP R&gt;         SWAP R&gt;   SWAP
@@ -184,7 +184,7 @@ SWAP<sub>2</sub>              SWAP<sub>1</sub>        SWAP<sub>0</sub>
           </pre>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h3>Layer Notation</h3>
           <pre>
 SWAP<sub>n</sub> &harr; &gt;R<sup>n</sup> SWAP R&gt;<sup>n</sup>
@@ -194,7 +194,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </pre>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h5>Rule S1: Swap Canceling</h5>
           <pre>SWAP<sub>n</sub> SWAP<sub>n</sub> &harr; NOP</pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
@@ -204,7 +204,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h5>Rule S2: Swap Passing</h5>
           <pre>SWAP<sub>k</sub> SWAP<sub>n</sub> &harr; SWAP<sub>n</sub> SWAP<sub>k</sub> if |k-n| &gt; 1</pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
@@ -214,7 +214,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h5>Rule S3: Swap Flipping Doubles</h5>
           <pre>SWAP<sub>k</sub> SWAP<sub>n</sub> &harr; SWAP<sub>n</sub> SWAP<sub>k</sub> SWAP<sub>n</sub> SWAP<sub>k</sub> if |k-n| = 1</pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
@@ -224,7 +224,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h3>2SWAP Problem again</h3>
           <pre>
 2SWAP &harr; 3 ROLL 3 ROLL                        <i>n ROLL &harr; &gt;R<sup>n</sup> ( R&gt; SWAP )<sup>n</sup></i>
@@ -246,7 +246,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </pre>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <pre>2SWAP &harr; 3 ROLL 3 ROLL                      &harr; ROT &gt;R ROT R&gt;
       &harr; SWAP<sub>2</sub> SWAP<sub>1</sub> SWAP<sub>0</sub> SWAP<sub>2</sub> SWAP<sub>1</sub> SWAP<sub>0</sub> &harr; SWAP<sub>1</sub> SWAP<sub>0</sub> SWAP<sub>2</sub> SWAP<sub>1</sub></pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
@@ -256,7 +256,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <pre>by Rule S3: Swap Flipping Doubles</pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
             <span class="stackflow" data-labels="X Y Z T" data-steps="SWAP1 SWAP2 SWAP1 SWAP2 SWAP0 SWAP2 SWAP1 SWAP0"></span>
@@ -265,7 +265,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <pre>by Rule S2: Swap Passing</pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
             <span class="stackflow" data-labels="X Y Z T" data-steps="SWAP1 SWAP2 SWAP1 SWAP2 SWAP2 SWAP0 SWAP1 SWAP0"></span>
@@ -274,7 +274,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <pre>by Rule S1: Swap Cancelling</pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
             <span class="stackflow" data-labels="X Y Z T" data-steps="SWAP1 SWAP2 SWAP1 SWAP0 SWAP1 SWAP0"></span>
@@ -283,7 +283,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <pre>by Rule S3: Swap Flipping Doubles</pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
             <span class="stackflow" data-labels="X Y Z T" data-steps="SWAP1 SWAP2 SWAP0 SWAP1"></span>
@@ -292,7 +292,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <pre>by Rule S2: Swap Passing</pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
             <span class="stackflow" data-labels="X Y Z T" data-steps="SWAP1 SWAP0 SWAP2 SWAP1"></span>
@@ -301,7 +301,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h3>3DUP Problem</h3>
           <pre>
 3DUP &harr; 2 PICK  2 PICK  2 PICK         <i><sub>n</sub>DUP &harr; ( n-1 PICK )<sup>n</sup></i>
@@ -323,7 +323,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </pre>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h5>Rule D1: Dup Climbing</h5>
           <pre>DUP<sub>k</sub> DUP<sub>n</sub> &harr; DUP<sub>n</sub> DUP<sub>k+1</sub> if k&ge;n</pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
@@ -333,7 +333,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h5>Rule D1: Dup Climbing (special case)</h5>
           <pre>DUP<sub>n</sub> DUP<sub>n</sub> &harr; DUP<sub>n</sub> DUP<sub>n+1</sub></pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
@@ -343,7 +343,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h5>Rule M1: Overhead Passing</h5>
           <pre>DUP<sub>k</sub> SWAP<sub>n</sub> &harr; SWAP<sub>n</sub> DUP<sub>k</sub> if k&ge;n+2</pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
@@ -353,7 +353,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h5>Rule M2: Underneath Dipping</h5>
           <pre>SWAP<sub>k</sub> DUP<sub>n</sub> &harr; DUP<sub>n</sub> SWAP<sub>k+1</sub> if k&gt;n </pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
@@ -363,7 +363,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h5>Rule M3: Useless Duping</h5>
           <pre>DUP<sub>n</sub> SWAP<sub>n</sub> &harr; DUP<sub>n</sub></pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
@@ -373,7 +373,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h5>Rule M4: Left Capping</h5>
           <pre>DUP<sub>n</sub> SWAP<sub>n+1</sub> &harr; SWAP<sub>n</sub> DUP<sub>n+1</sub> SWAP<sub>n</sub></pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
@@ -383,7 +383,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h5><del>Rule M5: Right Capping</del> (Derivable from M4)</h5>
           <pre>SWAP<sub>n</sub> DUP<sub>n</sub> &harr; DUP<sub>n+1</sub> SWAP<sub>n</sub> SWAP<sub>n+1</sub></pre>
           <div style="display: flex; align-items: center; justify-content: center; ">
@@ -393,7 +393,7 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           </div>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <pre>3DUP &harr; <b>2 PICK  2 PICK  2 PICK</b>
      &harr; <b>DUP<sub>2</sub> SWAP<sub>1</sub> SWAP<sub>0</sub>  DUP<sub>2</sub> SWAP<sub>1</sub> SWAP<sub>0</sub>  DUP<sub>2</sub> SWAP<sub>1</sub> SWAP<sub>0</sub></b>
      &harr; DUP<sub>2</sub> SWAP<sub>1</sub> DUP<sub>2</sub> SWAP<sub>1</sub> DUP<sub>0</sub> SWAP<sub>1</sub> SWAP<sub>2</sub> &harr; &gt;R 2DUP R@ -ROT R&gt;
@@ -401,33 +401,33 @@ DROP<sub>n</sub> &harr; &gt;R<sup>n</sup> DROP R&gt;<sup>n</sup></pre>
           <span class="stackflow" data-labels="X Y Z   " data-steps="DUP2 SWAP1 SWAP0 DUP2 SWAP1 SWAP0 DUP2 SWAP1 SWAP0"></span>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <pre>by S3: Swap Flipping Doubles</pre>
           <span class="stackflow" data-labels="X Y Z   " data-steps="DUP2 SWAP1 SWAP0 DUP2 SWAP0 SWAP1 SWAP0 SWAP1 DUP2 SWAP1 SWAP0"></span>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <pre>by M1: Overhead Passing + S1: Swap Canceling</pre>
           <span class="stackflow" data-labels="X Y Z   " data-steps="DUP2 SWAP1 DUP2 SWAP1 SWAP0 SWAP1 DUP2 SWAP1 SWAP0"></span>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <pre>by M4: Left Capping</pre>
           <span class="stackflow" data-labels="X Y Z   " data-steps="DUP2 SWAP1 DUP2 SWAP1 SWAP0 DUP1 SWAP2 SWAP0"></span>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <pre>by S2: Swap Passing</pre>
           <span class="stackflow" data-labels="X Y Z   " data-steps="DUP2 SWAP1 DUP2 SWAP1 SWAP0 DUP1 SWAP0 SWAP2"></span>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <pre>3DUP &harr; DUP<sub>2</sub> SWAP<sub>1</sub> DUP<sub>2</sub> SWAP<sub>1</sub> DUP<sub>0</sub> SWAP<sub>1</sub> SWAP<sub>2</sub>
      &harr; &gt;R 2DUP R@ -ROT R&gt;                      by M4: Left Capping</pre>
           <span class="stackflow" data-labels="X Y Z   " data-steps="DUP2 SWAP1 DUP2 SWAP1 DUP0 SWAP1 SWAP2"></span>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h5>Layer Notation Rules</h5>
           <pre>
 SWAP<sub>n</sub> &harr; &gt;R<sup>n</sup> SWAP R&gt;<sup>n</sup>
@@ -444,7 +444,7 @@ Rule M3: Useless Duping -- DUP<sub>n</sub> SWAP<sub>n</sub> &harr; DUP<sub>n</su
 Rule M4: Left Capping -- DUP<sub>n</sub> SWAP<sub>n+1</sub> &harr; SWAP<sub>n</sub> DUP<sub>n+1</sub> SWAP<sub>n</sub></pre>
         </section>
 
-        <section data-transition="fade-out">
+        <section data-transition="none">
           <h2>Thank you!</h2>
           <ul>
             <li>Challenge #1: Can any of these rules be derived from the others?</li>
