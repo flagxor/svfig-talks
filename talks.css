@@ -1,0 +1,38 @@
+body {
+  background-image:url('background.jpg');
+  background-color:#000;
+  color:#fff;
+  width:40%;
+  margin-left:30%;
+}
+
+div.title {
+  background: #00000080;
+  padding: 5px 10px;
+}
+
+div.year {
+  background-color: #000;
+  color: #fff;
+  border-color: #444444;
+  border-style: solid;
+  border-width: 1px;
+  margin: 10px;
+  padding: 5px 20px;
+}
+
+h1 { text-shadow: 3px 3px 2px #000; }
+h2 { text-shadow: 3px 3px 2px #000; }
+h3 { text-shadow: 3px 3px 2px #000; }
+
+a:link { color: #37f; }
+a:visited { color: #37f; }
+a:active { color: #fff; }
+a:hover { color: #fff; }
+
+a.forth2020:link { color: #f73; }
+a.forth2020:visited { color: #f73; }
+
+a.forthday:link { color: #3f3; }
+a.forthday:visited { color: #3f3; }
+i.forthday { color: #3f3; }
