@@ -1,0 +1,291 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body bgcolor="#ffffff">
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                                                                
+                                                                
+                                                                
+                                                                
+                     <font color="#ff0000">R <font color="#ffff00">a <font color="#00ff00">i <font color="#00ffff">n <font color="#0000ff">b <font color="#ff00ff">o <font color="#ff0000">w <font color="#ffffff"> Forth                       
+                                                                
+                       becomes a WebApp                         
+                                                                
+                                                                
+                                                                
+                                                                
+                         Brad Nelson                            
+                      November 15, 2008                         
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">300</b><br><br>
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                          <font color="#00ffff">Overview  <font color="#ffffff">                            
+                                                                
+         <font color="#00ff00">              <font color="#ffffff">                                         
+          <font color="#00ff00">            <font color="#ffff00">* <font color="#ffffff">colorForth                              
+                      <font color="#ffff00">* <font color="#ffffff">RainbowForth                            
+                      <font color="#ffff00">* <font color="#ffffff">WebApps                                 
+                      <font color="#ffff00">* <font color="#ffffff">Javascript                              
+                      <font color="#ffff00">* <font color="#ffffff">AppEngine                               
+                      <font color="#ffff00">* <font color="#ffffff">Security/Sharing                        
+                      <font color="#ffff00">* <font color="#ffffff">Process Model                           
+                      <font color="#ffff00">* <font color="#ffffff">Demo                                    
+                      <font color="#ffff00">* <font color="#ffffff">Future Directions                       
+                                                                
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">301</b><br><br>
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                         <font color="#00ffff">colorForth <font color="#ffffff">                            
+                                                                
+         <font color="#ffff00">* <font color="#ffffff">Use color to simplify the Forth interpreter          
+         <font color="#ffff00">* <font color="#ffffff">Back to basics (not ANS-Forth)                       
+                                                                
+                                                                
+         : square ( n--n )   dup * ;  [ 4 square ]              
+                                                                
+                          becomes                               
+                                                                
+            <font color="#ff0000">square <font color="#ffffff">n--n   <font color="#00ff00">dup * ; <font color="#ffffff">  <font color="#ffff00">4 square <font color="#ffffff">                   
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">302</b><br><br>
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                    <font color="#00ffff">Meaning of the colors <font color="#ffffff">                      
+                                                                
+                                                                
+ <font color="#ff0000">red <font color="#ffffff">- define a word                                            
+ <font color="#ffff00">yellow <font color="#ffffff">- execute a word                                        
+ <font color="#00ff00">green <font color="#ffffff">- compile a word into the definition of the current word 
+ <font color="#00ffff">cyan <font color="#ffffff">- compile a word, even if it is a macro                   
+ <font color="#0000ff">blue <font color="#ffffff">- get the address of a word (not present in colorForth)   
+ <font color="#ff00ff">magenta <font color="#ffffff">- create a variable                                    
+ white - comments                                               
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">303</b><br><br>
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                    <font color="#00ffff">Meaning of the colors <font color="#ffffff">                      
+                                                                
+                                                                
+                   <font color="#ff0000">word  <font color="#00ff00">   <font color="#ffffff">    : word                          
+                   <font color="#ffff00">word         <font color="#ffffff">[ word ]                        
+                   <font color="#00ff00">word         <font color="#ffffff">word                            
+                   <font color="#00ffff">word         <font color="#ffffff">' word compile,                 
+                   <font color="#0000ff">word <font color="#00ff00">        <font color="#ffffff">' word                          
+                   <font color="#ff00ff">word         <font color="#ffffff">variable word                   
+                   word         ( word )                        
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">304</b><br><br>
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                    <font color="#00ffff">  RainbowForth 0.1 <font color="#ffffff">                         
+                                                                
+                                                                
+               <font color="#ffff00">* <font color="#ffffff">My first Forth implementation                  
+               <font color="#ffff00">* <font color="#ffffff">x86 machine code                               
+               <font color="#ffff00">* <font color="#ffffff">Bootstrapped from C                            
+               <font color="#ffff00">* <font color="#ffffff">Cheated on the editor                          
+               <font color="#ffff00">* <font color="#ffffff">Platform specific syscalls                     
+               <font color="#ffff00">* <font color="#ffffff">Windows / Linux                                
+               <font color="#ffff00">* <font color="#ffffff">23 blocks for core system                      
+               <font color="#ffff00">* <font color="#ffffff">8 blocks to put up colored boxes               
+               <font color="#ffff00">* <font color="#ffffff">Subroutine threaded                            
+                                                                
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">305</b><br><br>
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                      <font color="#00ffff">RainbowForth 0.2 <font color="#ffffff">                         
+                                                                
+                                                                
+                 <font color="#ffff00">* <font color="#ffffff">Make it work on a webpage                    
+                 <font color="#ffff00">* <font color="#ffffff">Javascript / AJAX                            
+                 <font color="#ffff00">* <font color="#ffffff">Store state on the server                    
+                 <font color="#ffff00">* <font color="#ffffff">Allow online collaboration                   
+                 <font color="#ffff00">* <font color="#ffffff">Web Application                              
+                 <font color="#ffff00">* <font color="#ffffff">AppEngine                                    
+                 <font color="#ffff00">* <font color="#ffffff">Do the editor in Forth (~10 blocks)          
+                 <font color="#ffff00">* <font color="#ffffff">~300 lines of Python                         
+                 <font color="#ffff00">* <font color="#ffffff">~900 lines of Javascript                     
+                 <font color="#ffff00">* <font color="#ffffff">Subroutine threaded                          
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">306</b><br><br>
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                      <font color="#00ffff">Web Applications <font color="#ffffff">                         
+                                                                
+                                                                
+                  <font color="#ffff00">* <font color="#ffffff">Browser as thin client                      
+                  <font color="#ffff00">* <font color="#ffffff">Use from anywhere                           
+                  <font color="#ffff00">* <font color="#ffffff">Keep your data in the cloud                 
+                  <font color="#ffff00">* <font color="#ffffff">No need to install                          
+                  <font color="#ffff00">* <font color="#ffffff">No need to upgrade                          
+                  <font color="#ffff00">* <font color="#ffffff">Inherently cross platform                   
+                  <font color="#ffff00">* <font color="#ffffff">Tied to the network <font color="#ff0000">:-( <font color="#ffffff">                    
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">307</b><br><br>
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                   <font color="#00ffff">  <font color="#ffffff">    <font color="#00ffff">Javascript       <font color="#ffffff">                      
+                                                                
+           <font color="#00ffff">                                          <font color="#ffffff">           
+             <font color="#00ffff">     <font color="#ffff00">* <font color="#ffffff">Interpreted                                 
+                  <font color="#ffff00">* <font color="#ffffff">Weakly typed                                
+                  <font color="#ffff00">* <font color="#ffffff">Avaiable on most browser                    
+                  <font color="#ffff00">* <font color="#ffffff">Lisp like closures                          
+                  <font color="#ffff00">* <font color="#ffffff">Driven by browser events                    
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">308</b><br><br>
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                     <font color="#00ffff">Forth in Javascript <font color="#ffffff">                       
+                                                                
+                                                                
+               <font color="#ffff00">* <font color="#ffffff">Arrays for dstack, rstack, heap                
+               <font color="#ffff00">* <font color="#ffffff">Dictionary for the dictionary                  
+               <font color="#ffff00">* <font color="#ffffff">Closures for built-in words                    
+               <font color="#ffff00">* <font color="#ffffff">Poor man threads                               
+               <font color="#ffff00">* <font color="#ffffff">Text console in the DOM                        
+               <font color="#ffff00">* <font color="#ffffff">HTTP POST to read/write blocks                 
+                 <font color="#ffff00"> <font color="#ffffff">                                              
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">309</b><br><br>
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                    <font color="#00ffff">  Google AppEngine   <font color="#ffffff">                       
+                                                                
+                                                                
+            <font color="#ffff00">* <font color="#ffffff">Host WebApps on Google servers                    
+            <font color="#ffff00">* <font color="#ffffff">Designed to scale                                 
+            <font color="#ffff00">* <font color="#ffffff">Python (Django-like)                              
+            <font color="#ffff00">* <font color="#ffffff">Free hosting up to relatively high limits         
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">310</b><br><br>
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                   <font color="#00ffff">   Security/Sharing  <font color="#ffffff">                        
+                                                                
+                                                                
+                <font color="#ffff00">* <font color="#ffffff">Single number space                           
+                <font color="#ffff00">* <font color="#ffffff">Each block owned by one user                  
+                <font color="#ffff00">* <font color="#ffffff">Cache blocks on read/write                    
+                <font color="#ffff00">* <font color="#ffffff">Blocks readable by all                        
+                <font color="#ffff00">* <font color="#ffffff">Core blocks setup by me                       
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">311</b><br><br>
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                       <font color="#00ffff"> Process Model   <font color="#ffffff">                        
+                                                                
+                                                                
+                    <font color="#ffff00">* <font color="#ffffff">Per thread data:                          
+                      <font color="#ffff00">- <font color="#ffffff">data stack                              
+                      <font color="#ffff00">- <font color="#ffffff">return stack                            
+                      <font color="#ffff00">- <font color="#ffffff">instruction pointer                     
+                      <font color="#ffff00">- <font color="#ffffff">console location                        
+                  <font color="#ffff00">                    <font color="#ffffff">                          
+                    <font color="#ffff00">* <font color="#ffffff">Global data:                              
+                      <font color="#ffff00">- <font color="#ffffff">heap                                    
+                      <font color="#ffff00">- <font color="#ffffff">dictionary                              
+                                                                
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">312</b><br><br>
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                       <font color="#00ffff">Threading Model  <font color="#ffffff">                        
+                                                                
+                                                                
+             <font color="#ffff00">* <font color="#ffffff">Execute thread until it yields                   
+             <font color="#ffff00">* <font color="#ffffff">Yield to system when all threads block           
+             <font color="#ffff00">* <font color="#ffffff">Yield to system if too much time passes          
+             <font color="#ffff00">* <font color="#ffffff">Run threads if key events come in                
+             <font color="#ffff00">* <font color="#ffffff">Run threads on periodic timer tick               
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">313</b><br><br>
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                            DEMO                                
+                                                                
+                                                                
+             <font color="#ff0000"> <font color="#00ff00">                    <font color="#ffffff">                              
+           <font color="#00ff00"> <font color="#ffffff">   <font color="#ff0000">DEMO DEMO DEMO <font color="#ffffff">                                  
+                  <font color="#ffff00">DEMO DEMO DEMO <font color="#ffffff">                               
+                     <font color="#00ff00">DEMO DEMO DEMO <font color="#ffffff">                            
+                        <font color="#00ffff">DEMO DEMO DEMO <font color="#ffffff">                         
+                           <font color="#0000ff">DEMO DEMO DEMO <font color="#ffffff">                      
+                              <font color="#ff00ff">DEMO DEMO DEMO <font color="#ffffff">                   
+                                 <font color="#ff0000">DEMO DEMO DEMO <font color="#ffffff">                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">314</b><br><br>
+<table bgcolor="#000000"><tbody><tr><td><b><pre style="font-size:200%"><font color="#ffffff">                      <font color="#00ffff">Future Directions  <font color="#ffffff">                       
+                                                                
+                                                                
+               <font color="#ffff00">* <font color="#ffffff">Cross compile native code?                     
+               <font color="#ffff00">* <font color="#ffffff">Move to SCM like sharing model?                
+               <font color="#ffff00">* <font color="#ffffff">Use Gears to run offline?                      
+               <font color="#ffff00">* <font color="#ffffff">Actually use it for something?                 
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+</font></font></font></font></font></font></font></font></font></font></font></pre></b></td></tr></tbody></table>
+<b style="font-size:200%">315</b><br><br>
+
+</body></html>
