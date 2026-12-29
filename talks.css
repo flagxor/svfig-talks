@@ -1,13 +1,13 @@
 body {
-  background-image:url('background.jpg');
-  background-color:#000;
-  color:#fff;
-  width:40%;
-  margin-left:30%;
+  background: linear-gradient(#777f, #0000), url(background.jpg);
+  background-color: #777;
+  background-attachment: fixed;
+  color: #fff;
+  width: 40%;
+  margin-left: 30%;
 }
 
 div.title {
-  background: #00000080;
   padding: 5px 10px;
 }
 
